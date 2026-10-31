@@ -12,9 +12,9 @@ Version 1.5 uses a sharp 1080×2100 backing surface and 360×700 logical mobile
 viewport so pages extend behind AERA's floating dock. It uses a 120 Hz WPE
 frame scheduler and a double-buffered bridge that avoids the recovery-side
 full-frame copy. Hardware page compositing uses Mesa 26.2.2,
-Zink, Turnip, and Adreno KGSL devices. Version 1.5.5 adds the upstream Adreno
-722 GPU configuration, tested on FroggerPro, while retaining existing Adreno
-830 support. Video decoding remains on
+Zink, Turnip, and Adreno KGSL devices. Version 1.5.6 adds community Adreno
+825 support, tested on Onyx, while retaining the upstream Adreno 722 support
+tested on FroggerPro and existing Adreno 830 support. Video decoding remains on
 the CPU; page layers, scrolling, transforms, and final browser composition use
 the GPU. The isolated browser receives neither the recovery framebuffer nor
 Android's vendor EGL stack.

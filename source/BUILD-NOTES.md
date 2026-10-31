@@ -65,6 +65,14 @@ byte-identical to the published 1.5.4 runtime. The exact and fuse-wildcard 722
 IDs, existing 730/740/830 IDs, runtime dependency closure and signed package
 were checked, and browser startup was confirmed on FroggerPro.
 
+Browser 1.5.6 adds the community Adreno 825 device configuration using
+`patches/mesa-26.2.2-a825-support.patch`. Credit and pinned source revisions
+are recorded in `patches/mesa-26.2.2-a825-support.md`. Use
+`build-turnip-a825.sh` to apply both GPU backports and build the driver.
+Browser startup was confirmed on Onyx. All 77 existing GPU configurations
+are unchanged, and the other 444 runtime members remain byte-identical to
+1.5.5. No recovery or browser host changes are required.
+
 ```sh
 bash bootable/recovery/ui2/browser/build-worker.sh /tmp/aera-worker
 python3 bootable/recovery/ui2/browser/pack.py STAGED_RUNTIME OUTPUT_DIRECTORY
