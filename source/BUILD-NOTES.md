@@ -56,6 +56,15 @@ Vulkan driver (`freedreno-kmds=msm,kgsl`, surfaceless platform, no LLVM/GBM/
 video codecs), after applying
 `patches/mesa-26.2.2-zink-kgsl-surfaceless.patch`.
 
+Browser 1.5.5 also backports the upstream Adreno 722 GPU definitions using
+`patches/mesa-26.2.2-a722-support.patch`. The patch retains its original author
+and Signed-off-by credit. See `patches/mesa-26.2.2-a722-support.md` and
+`build-turnip-a722.sh` for the targeted driver rebuild. Only the Turnip library
+changes in the runtime; the worker, WebKit engine and EGL/Zink libraries remain
+byte-identical to the published 1.5.4 runtime. The exact and fuse-wildcard 722
+IDs, existing 730/740/830 IDs, runtime dependency closure and signed package
+were checked, and browser startup was confirmed on FroggerPro.
+
 ```sh
 bash bootable/recovery/ui2/browser/build-worker.sh /tmp/aera-worker
 python3 bootable/recovery/ui2/browser/pack.py STAGED_RUNTIME OUTPUT_DIRECTORY
